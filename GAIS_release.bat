@@ -210,12 +210,12 @@ echo [DONE] Tag %TAG_NAME% already exists on GitHub at HEAD ^(auto-released by A
 
 :ensure_local_server
 echo.
-echo [4/4] Checking local Schedule App server ^(expected v%PKG_VER% at http://localhost:3000/^) ...
+echo [4/4] Checking local Schedule App server ^(expected v%PKG_VER% at http://localhost:3002/^) ...
 set "LOCAL_READY=0"
-node -e "require('http').get('http://127.0.0.1:3000/',r=>process.exit(r.statusCode>=200&&r.statusCode<400?0:1)).on('error',()=>process.exit(1));" >nul 2>&1
+node -e "require('http').get('http://127.0.0.1:3002/',r=>process.exit(r.statusCode>=200&&r.statusCode<400?0:1)).on('error',()=>process.exit(1));" >nul 2>&1
 if not errorlevel 1 (
     set "LOCAL_READY=1"
-    echo [OK] Local server is already running at http://localhost:3000/
+    echo [OK] Local server is already running at http://localhost:3002/
     goto :show_urls
 )
 
@@ -226,10 +226,10 @@ if not exist "%CD%\start_schedule_app.bat" (
 
 echo       Starting Schedule App v%PKG_VER% from %CD% ...
 start "Schedule App Server" /D "%CD%" cmd /k start_schedule_app.bat
-node -e "const h=require('http');let n=0;function c(){n++;let f=0;const next=()=>{if(f)return;f=1;if(n===120)process.exit(1);setTimeout(c,1000);};const r=h.get('http://127.0.0.1:3000/',res=>{if(res.statusCode>=200&&res.statusCode<400)process.exit(0);next();});r.on('error',next);r.setTimeout(1000,()=>{r.destroy();next();});}c();" >nul 2>&1
+node -e "const h=require('http');let n=0;function c(){n++;let f=0;const next=()=>{if(f)return;f=1;if(n===120)process.exit(1);setTimeout(c,1000);};const r=h.get('http://127.0.0.1:3002/',res=>{if(res.statusCode>=200&&res.statusCode<400)process.exit(0);next();});r.on('error',next);r.setTimeout(1000,()=>{r.destroy();next();});}c();" >nul 2>&1
 if not errorlevel 1 (
     set "LOCAL_READY=1"
-    echo [OK] Local server v%PKG_VER% is ready at http://localhost:3000/
+    echo [OK] Local server v%PKG_VER% is ready at http://localhost:3002/
 ) else (
     echo [INFO] Server is still building/starting. Check the "Schedule App Server" window.
 )
@@ -245,9 +245,9 @@ if defined REPO_URL (
     echo GitHub Repo   : %REPO_URL%
 )
 if "%LOCAL_READY%"=="1" (
-    echo Local App URL : http://localhost:3000/  ^(v%PKG_VER% RUNNING - Ready to use^)
+    echo Local App URL : http://localhost:3002/  ^(v%PKG_VER% RUNNING - Ready to use^)
 ) else (
-    echo Local App URL : http://localhost:3000/  ^(See Schedule App Server window^)
+    echo Local App URL : http://localhost:3002/  ^(See Schedule App Server window^)
 )
 echo --------------------------------------------------
 echo.
@@ -266,7 +266,7 @@ if defined REPO_URL (
 :end_fail
 echo.
 echo Working Dir   : %CD%
-echo Local App URL : http://localhost:3000/  ^(Run start_schedule_app.bat to use^)
+echo Local App URL : http://localhost:3002/  ^(Run start_schedule_app.bat to use^)
 echo.
 pause
 exit /b 1

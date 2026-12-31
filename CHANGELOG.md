@@ -2,6 +2,12 @@
 
 本專案採用語意化版號規範（Semantic Versioning），軟體版號以 `package.json` 為單一來源。
 
+## [1.3.1] - 2026-12-31
+
+### 變更 (Changed)
+- **本機預設 port 由 3000 改為 3002**：避免與其他專案衝突，`npm run dev`、`start_schedule_app.bat` 與 `GAIS_release.bat` 都適用；port 被占用時會直接報錯。在 Google AI Studio 內仍使用 3000。
+- 未登入時的資料存在瀏覽器並依網址分開，換 port 後看不到舊網址 `localhost:3000` 的本機資料；已登入同步到雲端的資料不受影響。
+
 ## [1.3.0] - 2026-11-25
 
 ### 新增 (Added)

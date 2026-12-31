@@ -34,7 +34,7 @@
 # 安裝依賴（已內建 .npmrc；若舊版環境無 .npmrc 請加上 --legacy-peer-deps）
 npm install
 
-# 啟動開發伺服器 (http://localhost:3000)
+# 啟動開發伺服器 (http://localhost:3002)
 npm run dev
 
 # TypeScript 型別檢查
